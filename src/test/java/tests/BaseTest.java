@@ -33,9 +33,7 @@ public class BaseTest {
         loginPage = new LoginPage(driver);
         productsPage = new ProductsPage(driver);
         cartPage = new CartPage(driver);
-        user= PropertyReader.getProperty("saucedemo.user");
-        password=PropertyReader.getProperty("saucedemo.password");
-    }
+   }
 
     @AfterTest(alwaysRun = true)
     public void close() {
