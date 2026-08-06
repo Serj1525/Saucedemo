@@ -9,7 +9,6 @@ public class LoginPage extends BasePage {
     private final By loginBtn = By.xpath("//input[@id='login-button']");
     private final By errorData = By.cssSelector("h3[data-test='error']");
 
-
     public LoginPage(WebDriver driver) {
         super(driver);
     }

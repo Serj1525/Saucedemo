@@ -5,33 +5,36 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
+import pages.CartPage;
 import pages.LoginPage;
-import pages.ProductPage;
+import pages.ProductsPage;
 
 import java.time.Duration;
 
 public class BaseTest {
     WebDriver driver;
     LoginPage loginPage;
-    ProductPage productPage;
+    ProductsPage productsPage;
+    CartPage cartPage;
 
     @BeforeTest
     public void setup() {
         //System.setProperty("webdriver.chrome.driver", "src/test/resources/");
         ChromeOptions options = new ChromeOptions();
         options.addArguments("start-maximized");
-        options.addArguments("headless");
+        //options.addArguments("headless");
         options.addArguments("--guest");
 
         driver = new ChromeDriver(options);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(7));
         loginPage = new LoginPage(driver);
-        productPage = new ProductPage(driver);
+        productsPage = new ProductsPage(driver);
+        cartPage = new CartPage(driver);
     }
 
     @AfterTest(alwaysRun = true)
     public void close() {
-        driver.quit();
+        //driver.quit();
     }
 
 }
