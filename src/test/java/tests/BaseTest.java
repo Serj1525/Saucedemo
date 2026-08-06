@@ -3,12 +3,11 @@ package tests;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.testng.annotations.AfterTest;
-import org.testng.annotations.BeforeTest;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import pages.CartPage;
 import pages.LoginPage;
 import pages.ProductsPage;
-import utils.PropertyReader;
 
 import java.time.Duration;
 
@@ -17,15 +16,13 @@ public class BaseTest {
     LoginPage loginPage;
     ProductsPage productsPage;
     CartPage cartPage;
-    String user;
-    String password;
 
-    @BeforeTest
+    @BeforeMethod
     public void setup() {
         //System.setProperty("webdriver.chrome.driver", "src/test/resources/");
         ChromeOptions options = new ChromeOptions();
         options.addArguments("start-maximized");
-        //options.addArguments("headless");
+        options.addArguments("headless");
         options.addArguments("--guest");
 
         driver = new ChromeDriver(options);
@@ -35,7 +32,7 @@ public class BaseTest {
         cartPage = new CartPage(driver);
    }
 
-    @AfterTest(alwaysRun = true)
+    @AfterMethod(alwaysRun = true)
     public void close() {
         driver.quit();
     }

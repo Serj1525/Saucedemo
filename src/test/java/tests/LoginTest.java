@@ -1,6 +1,8 @@
 package tests;
 
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+import user.User;
 import user.UserFactory;
 
 import static org.testng.Assert.*;
@@ -28,7 +30,7 @@ public class LoginTest extends BaseTest {
     public void lockedUserLogin() {
         loginPage.open();
         loginPage.login(withLockedUser());
-        assertEquals(loginPage.getErrorMessage(), "Epic sadface: Username and password do not match any user in this service");
+        assertEquals(loginPage.getErrorMessage(), "Epic sadface: Sorry, this user has been locked out.");
         assertTrue(loginPage.isErrorDisplayed());
     }
 
@@ -46,5 +48,14 @@ public class LoginTest extends BaseTest {
         loginPage.login(withEmptyPassword());
         assertEquals(loginPage.getErrorMessage(), "Epic sadface: Password is required");
         assertTrue(loginPage.isErrorDisplayed());
+    }
+    @DataProvider()
+    public Object[][] loginData() {
+        return new Object[][]{
+                {withAdminPermission(), "Epic sadface: Username and password do not match any user in this service"},
+                {UserFactory.withLockedUser(), "Epic sadface: Sorry, this user has been locked out."},
+                {new User("", "secret_sauce"), "Epic sadface: Username is required"},
+                {new User("standard_user", ""), "Epic sadface: Password is required"}
+        };
     }
 }

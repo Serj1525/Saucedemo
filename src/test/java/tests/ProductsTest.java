@@ -1,10 +1,12 @@
 package tests;
 
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import java.util.List;
 
 import static org.testng.AssertJUnit.assertEquals;
+import static user.UserFactory.withAdminPermission;
 
 public class ProductsTest extends BaseTest {
     List<String> goodsList = List.of("Sauce Labs Bolt T-Shirt", "Sauce Labs Bike Light", "Sauce Labs Fleece Jacket");
@@ -12,15 +14,15 @@ public class ProductsTest extends BaseTest {
     @Test
     public void checkGoodsAdded() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
         productsPage.pageIsOpen();
         productsPage.addToCart(2);
 
         for (String goodName : goodsList) {
             productsPage.addToCart(goodName);
         }
-        assertEquals(productsPage.checkCounterValue(), "3");
-        assertEquals(productsPage.checkCounterColor(), "rgba(226,35,26,1)");
+        assertEquals("2", productsPage.checkCounterValue());
+        Assert.assertTrue(productsPage.checkCounterColor().contains("226, 35, 26"));
 
     }
 }

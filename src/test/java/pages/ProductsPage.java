@@ -4,10 +4,10 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class ProductsPage extends BasePage {
-    private static final String ADD_TO_CARD = "//*[text()='%s']//ancestor::div" + "[@class='inventory_item']//child::*[text()='Add to cart']";
+    private static final String ADD_TO_CARD = "//*[text()='%s']/ancestor::div[@class='inventory_item']//button";
     private final By counter = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-badge"));
     private final By cartLink = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-link"));
-    private final By addToCartBtn = By.xpath(TEXT_LOCATOR_PATTERN.formatted("Add to cart"));
+    private final By addToCartBtn = By.cssSelector("[data-test*='add-to-cart']");
 
     public ProductsPage(WebDriver driver) {
         super(driver);

@@ -9,7 +9,7 @@ import java.time.Duration;
 
 public class BasePage {
     public static final String BASE_URL = PropertyReader.getProperty("saucedemo.url");
-    public static final String DATA_TEST_PATTERN = "[data-test='%s']";
+    public static final String DATA_TEST_PATTERN = "[data-test*='%s']";
     public static final String TEXT_LOCATOR_PATTERN = "[text()=='%s']";
     public static final String ID_PATTERN = "[id='%s']";
 
