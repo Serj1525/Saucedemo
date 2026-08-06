@@ -12,7 +12,7 @@ public class CartTest extends BaseTest {
     @Test
     public void checkGoodsAdded() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(user, password);
         for (String goodName : goodsList) {
             productsPage.addToCart(goodName);
         }
