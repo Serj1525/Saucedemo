@@ -13,6 +13,7 @@ public class ProductsTest extends BaseTest {
 
     @Test
     public void checkGoodsAdded() {
+        System.out.println("ProductsTest.checkGoodsAdded running in thread: " +Thread.currentThread().getId());
         loginPage.open();
         loginPage.login(withAdminPermission());
         productsPage.pageIsOpen();

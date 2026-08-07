@@ -4,6 +4,7 @@ import org.testng.annotations.Test;
 
 import java.util.List;
 
+import static enums.TitleNaming.CART;
 import static org.testng.AssertJUnit.*;
 import static user.UserFactory.withAdminPermission;
 
@@ -12,12 +13,14 @@ public class CartTest extends BaseTest {
 
     @Test
     public void checkGoodsAdded() {
+        System.out.println("CartTest.checkGoodsAdded running in thread: " +Thread.currentThread().getId());
         loginPage.open();
         loginPage.login(withAdminPermission());
         for (String goodName : goodsList) {
             productsPage.addToCart(goodName);
         }
         productsPage.switchToCart();
+        assertEquals("Name of the page doesn't correspond to the expected", productsPage.getNamePage(), CART.getDisplayName());
         assertFalse(cartPage.getProductsNames().isEmpty());
         assertEquals(3, cartPage.getProductsNames().size());
         assertTrue(cartPage.getProductsNames().contains("Sauce Labs Fleece Jacket"));

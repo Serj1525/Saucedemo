@@ -5,6 +5,7 @@ import org.testng.annotations.Test;
 import user.User;
 import user.UserFactory;
 
+import static enums.TitleNaming.PRODUCTS;
 import static org.testng.Assert.*;
 import static user.UserFactory.*;
 
@@ -12,14 +13,16 @@ public class LoginTest extends BaseTest {
 
     @Test(priority = 1, description = "Проверка верной авторизации")
     public void correctlogin() {
+        System.out.println("LoginTest.correctLogin running in thread: " +Thread.currentThread().getId());
         loginPage.open();
-        loginPage.login(UserFactory.withAdminPermission());
+        loginPage.login(withAdminPermission());
         assertTrue(productsPage.pageIsOpen());
-        assertEquals(productsPage.getNamePage(), "Products", "Name of the page doesn't correspond to the expected");
+        assertEquals(productsPage.getNamePage(), PRODUCTS.getDisplayName(), "Name of the page doesn't correspond to the expected");
     }
 
     @Test(priority = 5, enabled = false, dependsOnMethods = "correctlogin", description = "Проверка ввода некорректного логина")
     public void incorrectlogin() {
+        System.out.println("LoginTest.incorrectLogin running in thread: " +Thread.currentThread().getId());
         loginPage.open();
         loginPage.login(withIncorrectUser());
         assertEquals(loginPage.getErrorMessage(), "Epic sadface: Username and password do not match any user in this service");

@@ -14,6 +14,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <testing.version>7.12.0</testing.version>
         <selenium.version>4.46.0</selenium.version>
+        <webdrivermanager.version>6.3.4</webdrivermanager.version>
     </properties>
 
    <dependencies>
@@ -31,6 +32,14 @@
            <artifactId>testng</artifactId>
            <version>${testing.version}</version>
            <scope>test</scope>
+       </dependency>
+
+       <!-- Source: https://mvnrepository.com/artifact/io.github.bonigarcia/webdrivermanager -->
+       <dependency>
+           <groupId>io.github.bonigarcia</groupId>
+           <artifactId>webdrivermanager</artifactId>
+           <version>${webdrivermanager.version}</version>
+           <scope>compile</scope>
        </dependency>
 
    </dependencies>
