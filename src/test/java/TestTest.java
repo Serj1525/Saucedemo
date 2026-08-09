@@ -1,7 +1,8 @@
 import static org.testng.Assert.assertEquals;
 
+import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
-
+@Ignore("Временный опытный тест")
 public class TestTest {
     public String toString(int number) {
         if (number % 3 == 0 && number % 5 == 0) {

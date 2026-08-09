@@ -1,5 +1,6 @@
 package tests;
 
+import io.qameta.allure.*;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import user.User;
@@ -9,9 +10,16 @@ import static enums.TitleNaming.PRODUCTS;
 import static org.testng.Assert.*;
 import static user.UserFactory.*;
 
+@Epic("Интернет магазин")
+@Feature("Авторизация")
+@Owner("Недотестировщиков Недотестировщик Недотестировщикович omgthisguyisamazing@gmail.com")
 public class LoginTest extends BaseTest {
-
+    @Story("Удачная авторизация")
     @Test(priority = 1, description = "Проверка верной авторизации")
+    @Severity(SeverityLevel.BLOCKER)
+    @TmsLink("Saucedemo")
+    @Issue("Sauceflat")
+    @Description("Проверка афигенной аффторизации")
     public void correctlogin() {
         System.out.println("LoginTest.correctLogin running in thread: " +Thread.currentThread().getId());
         loginPage.open();
@@ -20,7 +28,9 @@ public class LoginTest extends BaseTest {
         assertEquals(productsPage.getNamePage(), PRODUCTS.getDisplayName(), "Name of the page doesn't correspond to the expected");
     }
 
-    @Test(priority = 5, enabled = false, dependsOnMethods = "correctlogin", description = "Проверка ввода некорректного логина")
+    @Story("Фиговая авторизация")
+    @Severity(SeverityLevel.BLOCKER)
+    @Test(priority = 5, enabled = true, dependsOnMethods = "correctlogin", description = "Проверка ввода некорректного логина")
     public void incorrectlogin() {
         System.out.println("LoginTest.incorrectLogin running in thread: " +Thread.currentThread().getId());
         loginPage.open();
@@ -29,7 +39,8 @@ public class LoginTest extends BaseTest {
         assertTrue(loginPage.isErrorDisplayed());
     }
 
-    @Test(priority = 4, invocationCount = 5, description = "Проверка ввода логина заблокированного пользователя")
+    @Severity(SeverityLevel.BLOCKER)
+    @Test(priority = 4, invocationCount = 5,dependsOnMethods = "incorrectlogin", description = "Проверка ввода логина заблокированного пользователя")
     public void lockedUserLogin() {
         loginPage.open();
         loginPage.login(withLockedUser());
@@ -37,7 +48,8 @@ public class LoginTest extends BaseTest {
         assertTrue(loginPage.isErrorDisplayed());
     }
 
-    @Test(priority = 3, invocationCount = 5, description = "Проверка ввода пустого поля логина")
+    @Severity(SeverityLevel.BLOCKER)
+    @Test(priority = 3, invocationCount = 5,dependsOnMethods = "incorrectlogin", description = "Проверка ввода пустого поля логина")
     public void emptyUserLogin() {
         loginPage.open();
         loginPage.login(withEmptyUser());
@@ -45,7 +57,8 @@ public class LoginTest extends BaseTest {
         assertTrue(loginPage.isErrorDisplayed());
     }
 
-    @Test(priority = 2, description = "Проверка ввода пустого поля пароля")
+    @Severity(SeverityLevel.BLOCKER)
+    @Test(priority = 2,dependsOnMethods = "incorrectlogin", description = "Проверка ввода пустого поля пароля")
     public void emptyPasswordLogin() {
         loginPage.open();
         loginPage.login(withEmptyPassword());

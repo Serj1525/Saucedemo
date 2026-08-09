@@ -11,7 +11,7 @@ import static user.UserFactory.withAdminPermission;
 public class CartTest extends BaseTest {
     List<String> goodsList = List.of("Sauce Labs Bolt T-Shirt", "Sauce Labs Bike Light", "Sauce Labs Fleece Jacket");
 
-    @Test
+    @Test(priority = 1, description = "Проверка добавления товаров в корзину")
     public void checkGoodsAdded() {
         System.out.println("CartTest.checkGoodsAdded running in thread: " +Thread.currentThread().getId());
         loginPage.open();

@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import user.User;
@@ -14,20 +15,21 @@ public class LoginPage extends BasePage {
         super(driver);
     }
 
+    @Step("Открытие браузера")
     public void open() {
         driver.get(BASE_URL);
     }
-
+    @Step("Авторизация пользователя логин - {user.login}, пароль - {user.password}")
     public void login(User user) {
         driver.findElement(loginInput).sendKeys(user.getLogin());
         driver.findElement(passwordInput).sendKeys(user.getPassword());
         driver.findElement(loginBtn).click();
     }
-
+    @Step("Проверка отображения об ошибке")
     public boolean isErrorDisplayed() {
         return driver.findElement(errorData).isDisplayed();
     }
-
+    @Step("Проверка текста сообщения об ошибке")
     public String getErrorMessage() {
         return driver.findElement(errorData).getText();
     }
