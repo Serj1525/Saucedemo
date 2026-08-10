@@ -24,4 +24,7 @@ public class CartPage extends BasePage {
         }
         return names;
     }
+    public  void switchToChekout(){
+        driver.findElement(By.cssSelector(DATA_TEST_PATTERN.formatted("checkout"))).click();
+    }
 }

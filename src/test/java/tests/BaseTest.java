@@ -9,18 +9,21 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.testng.ITestContext;
 import org.testng.annotations.*;
-import pages.CartPage;
-import pages.LoginPage;
-import pages.ProductsPage;
+import pages.*;
 import utils.TestListener;
 
 import java.time.Duration;
+
 @Listeners({AllureTestNg.class, TestListener.class})
 public class BaseTest {
     WebDriver driver;
     LoginPage loginPage;
     ProductsPage productsPage;
     CartPage cartPage;
+    ItemPage itemPage;
+    CheckoutPage checkoutPage;
+    OverviewPage overviewPage;
+    CompletePage completePage;
 
     @Parameters({"browser"})
 
@@ -28,7 +31,6 @@ public class BaseTest {
     public void setup(@Optional("chrome") String browser, ITestContext context) {
         if (browser.equalsIgnoreCase("chrome")) {
             WebDriverManager.chromedriver().setup();
-            //System.setProperty("webdriver.chrome.driver", "src/test/resources/");
             ChromeOptions options = new ChromeOptions();
             options.addArguments("start-maximized");
             options.addArguments("headless");
@@ -39,12 +41,17 @@ public class BaseTest {
             driver = new EdgeDriver();
         }
 
-        context.setAttribute("driver",driver);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
+        context.setAttribute("driver", driver);
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         loginPage = new LoginPage(driver);
         productsPage = new ProductsPage(driver);
         cartPage = new CartPage(driver);
+        itemPage = new ItemPage(driver);
+        checkoutPage = new CheckoutPage(driver);
+        overviewPage = new OverviewPage(driver);
+        completePage = new CompletePage(driver);
     }
+
     @Step("Закрытие окна браузера")
     @AfterMethod(alwaysRun = true)
     public void close() {
