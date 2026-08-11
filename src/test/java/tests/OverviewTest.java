@@ -6,11 +6,16 @@ import org.testng.annotations.Test;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 import static user.UserFactory.withAdminPermission;
 import static user.UserFactory.withCorrectID;
 
+@Epic("Интернет магазин")
+@Feature("Страница заказа")
+@Owner("Недотестировщиков Недотестировщик Недотестировщикович omgthisguyisamazing@gmail.com")
 public class OverviewTest extends BaseTest {
+    //region Тесты
     @Test(description = "Проверка совпадении названий выбранных товаров")
     @TmsLink("Saucedemo")
     @Issue("Sauceflat")
@@ -19,7 +24,6 @@ public class OverviewTest extends BaseTest {
     public void checkItemsInOverview() {
         loginPage.open();
         loginPage.login(withAdminPermission());
-        org.testng.asserts.SoftAssert softAssert = new org.testng.asserts.SoftAssert();
         List<String> allProducts = productsPage.getProductsNames();
         List<String> expectedProducts = new ArrayList<>();
 
@@ -30,10 +34,9 @@ public class OverviewTest extends BaseTest {
             cartPage.switchToChekout();
             checkoutPage.login(withCorrectID());
             List<String> productsNamesInOverview = overviewPage.getProductsNames();
-            softAssert.assertEquals(productsNamesInOverview, expectedProducts);
+            assertEquals(productsNamesInOverview, expectedProducts);
             overviewPage.backToProductsPage();
         }
-        softAssert.assertAll();
     }
 
     @Test(description = "Проверка полного завершения заказа")
@@ -50,4 +53,5 @@ public class OverviewTest extends BaseTest {
         checkoutPage.login(withCorrectID());
         assertTrue(completePage.pageIsOpen());
     }
+    //endregion
 }

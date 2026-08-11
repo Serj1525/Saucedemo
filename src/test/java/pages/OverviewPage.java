@@ -1,29 +1,30 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class OverviewPage extends BasePage {
+    //region Локаторы
+    private final By productNameLocator = By.cssSelector(".inventory_item_name");
+    private final By cancelButtonLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("cancel"));
+    //endregion
+
+    //region Конструкторы
     public OverviewPage(WebDriver driver) {
         super(driver);
     }
+    //endregion
 
-    public ArrayList<String> getProductsNames() {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".inventory_item_name")));
-        List<WebElement> allProductsNames = driver.findElements(By.cssSelector(".inventory_item_name"));
-        ArrayList<String> names = new ArrayList<>();
-
-        for (WebElement productBlock : allProductsNames) {
-            names.add(productBlock.getText());
-        }
-        return names;
+    //region Методы
+    @Override
+    protected By getProductNameLocator() {
+        return productNameLocator;
     }
+
+    @Step("Возврат к странице товаров")
     public void backToProductsPage() {
-        driver.findElement(By.cssSelector(DATA_TEST_PATTERN.formatted("cancel"))).click();
+        driver.findElement(cancelButtonLocator).click();
     }
+    //endregion
 }

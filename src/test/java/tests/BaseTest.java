@@ -16,6 +16,7 @@ import java.time.Duration;
 
 @Listeners({AllureTestNg.class, TestListener.class})
 public class BaseTest {
+    //region Объекты
     WebDriver driver;
     LoginPage loginPage;
     ProductsPage productsPage;
@@ -24,9 +25,10 @@ public class BaseTest {
     CheckoutPage checkoutPage;
     OverviewPage overviewPage;
     CompletePage completePage;
+    //endregion
 
+    //region Настройка
     @Parameters({"browser"})
-
     @BeforeMethod
     public void setup(@Optional("chrome") String browser, ITestContext context) {
         if (browser.equalsIgnoreCase("chrome")) {
@@ -51,11 +53,13 @@ public class BaseTest {
         overviewPage = new OverviewPage(driver);
         completePage = new CompletePage(driver);
     }
+    //endregion
 
+    //region Очистка после тестов
     @Step("Закрытие окна браузера")
     @AfterMethod(alwaysRun = true)
     public void close() {
         driver.quit();
     }
-
+    //endregion
 }
