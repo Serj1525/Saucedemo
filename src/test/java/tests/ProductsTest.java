@@ -1,0 +1,29 @@
+package tests;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import java.util.List;
+
+import static org.testng.AssertJUnit.assertEquals;
+import static user.UserFactory.withAdminPermission;
+
+public class ProductsTest extends BaseTest {
+    List<String> goodsList = List.of("Sauce Labs Bolt T-Shirt", "Sauce Labs Bike Light", "Sauce Labs Fleece Jacket");
+
+    @Test(priority = 1, description = "Проверка добавления товаров")
+    public void checkGoodsAdded() {
+        System.out.println("ProductsTest.checkGoodsAdded running in thread: " +Thread.currentThread().getId());
+        loginPage.open();
+        loginPage.login(withAdminPermission());
+        productsPage.pageIsOpen();
+        productsPage.addToCart(2);
+
+        for (String goodName : goodsList) {
+            productsPage.addToCart(goodName);
+        }
+        assertEquals("2", productsPage.checkCounterValue());
+        Assert.assertTrue(productsPage.checkCounterColor().contains("226, 35, 26"));
+
+    }
+}
