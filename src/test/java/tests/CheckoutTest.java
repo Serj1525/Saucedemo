@@ -1,5 +1,6 @@
 package tests;
 
+import enums.ErrorMessage;
 import io.qameta.allure.*;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -38,14 +39,14 @@ public class CheckoutTest extends BaseTest {
     @Issue("Sauceflat")
     @Description("Негативные сценарии заполнения данных")
     @Severity(SeverityLevel.CRITICAL)
-    public void negativeCheckout(User user, String expectedErrorMessage) {
+    public void negativeCheckout(User user, ErrorMessage errorMessage) {
         loginPage.open();
         loginPage.login(withAdminPermission());
         productsPage.addToCart(2);
         productsPage.switchToCart();
         cartPage.switchToChekout();
         checkoutPage.login(user);
-        assertEquals(checkoutPage.getErrorMessage(), expectedErrorMessage);
+        assertEquals(checkoutPage.getErrorMessage(), errorMessage.getDisplayError());
         assertTrue(checkoutPage.isErrorDisplayed());
     }
 

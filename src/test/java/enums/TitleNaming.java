@@ -1,9 +1,5 @@
 package enums;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
-@AllArgsConstructor
 public enum TitleNaming {
     //region Ошибки отображения страницы
     PRODUCTS("Products"),
@@ -11,6 +7,13 @@ public enum TitleNaming {
     CHECKOUT("Checkout: Your Information");
     //endregion
 
-    @Getter
     private final String displayName;
+
+    TitleNaming(String displayName) {
+        this.displayName = displayName;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
 }

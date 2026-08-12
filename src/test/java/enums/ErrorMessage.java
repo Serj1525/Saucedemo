@@ -1,9 +1,5 @@
 package enums;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-
-@AllArgsConstructor
 public enum ErrorMessage {
     //region Ошибки отображения страницы
     PAGE_TITLE_ERROR("Name of the page doesn't correspond to the expected"),
@@ -15,6 +11,13 @@ public enum ErrorMessage {
     POSTAL_CODE_ERROR("Error: Postal Code is required");
     //endregion
 
-    @Getter
     private final String displayError;
+
+    ErrorMessage(String displayError) {
+        this.displayError = displayError;
+    }
+
+    public String getDisplayError() {
+        return displayError;
+    }
 }

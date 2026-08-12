@@ -57,9 +57,11 @@ public class BaseTest {
 
     //region Очистка после тестов
     @Step("Закрытие окна браузера")
-    @AfterMethod(alwaysRun = true)
-    public void close() {
-        driver.quit();
+    @AfterSuite
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
     }
     //endregion
 }
