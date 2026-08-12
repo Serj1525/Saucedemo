@@ -26,6 +26,11 @@ public class PropertyReader {
             inputStream = PropertyReader.class.getResourceAsStream(getCorrectPath());
             if (inputStream != null) {
                 properties.load(inputStream);
+                try (InputStream dbStream = PropertyReader.class.getResourceAsStream("/dbconfig.properties")) {
+                    if (dbStream != null) {
+                        properties.load(dbStream);
+                    }
+                }
             }
         } catch (Exception ex) {
             if (inputStream != null) {
