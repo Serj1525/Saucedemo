@@ -15,7 +15,6 @@ import static user.UserFactory.withCorrectID;
 @Feature("Страница заказа")
 @Owner("Недотестировщиков Недотестировщик Недотестировщикович omgthisguyisamazing@gmail.com")
 public class OverviewTest extends BaseTest {
-    //region Тесты
     @Test(description = "Проверка совпадении названий выбранных товаров")
     @TmsLink("Saucedemo")
     @Issue("Sauceflat")
@@ -53,5 +52,4 @@ public class OverviewTest extends BaseTest {
         checkoutPage.login(withCorrectID());
         assertTrue(completePage.pageIsOpen());
     }
-    //endregion
 }

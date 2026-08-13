@@ -15,7 +15,6 @@ import static user.UserFactory.*;
 @Feature("Страница данных доставки")
 @Owner("Недотестировщиков Недотестировщик Недотестировщикович omgthisguyisamazing@gmail.com")
 public class CheckoutTest extends BaseTest {
-    //region Тесты
     @Story("Удачное заполнение данных")
     @Test(description = "Проверка полностью заполненных полей")
     @Severity(SeverityLevel.BLOCKER)
@@ -57,5 +56,4 @@ public class CheckoutTest extends BaseTest {
                 {UserFactory.withEmptyPostalCode(), POSTAL_CODE_ERROR}
         };
     }
-    //endregion
 }

@@ -9,20 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CartPage extends BasePage {
-    //region Локаторы и Шаблоны
     private final By productNameLocator = By.cssSelector(".inventory_item_name");
     private final By checkoutButtonLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("checkout"));
 
-    //endregion
-
-    //region Конструкторы и Геттеры
     public CartPage(WebDriver driver) {
         super(driver);
     }
 
-    //endregion
-
-    //region Методы
     public ArrayList<String> getProductsNames() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(productNameLocator));
         List<WebElement> allProductsNames = driver.findElements(productNameLocator);
@@ -37,5 +30,4 @@ public class CartPage extends BasePage {
     public void switchToChekout() {
         driver.findElement(checkoutButtonLocator).click();
     }
-    //endregion
 }

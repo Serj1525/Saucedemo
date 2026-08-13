@@ -6,21 +6,16 @@ import org.openqa.selenium.WebDriver;
 import user.User;
 
 public class CheckoutPage extends BasePage {
-    //region Локаторы и Шаблоны
     private final By firstNameInput = By.cssSelector(ID_PATTERN.formatted("first-name"));
     private final By lastNameInput = By.cssSelector(ID_PATTERN.formatted("last-name"));
     private final By postalCodeInput = By.cssSelector(ID_PATTERN.formatted("postal-code"));
     private final By continueBtn = By.cssSelector(DATA_TEST_PATTERN.formatted("continue"));
     private final By errorData = By.cssSelector(DATA_TEST_PATTERN.formatted("error"));
-    //endregion
 
-    //region Конструкторы
     public CheckoutPage(WebDriver driver) {
         super(driver);
     }
-    //endregion
 
-    //region Методы
     @Step("Авторизация пользователя логин - {user.login}, пароль - {user.password}")
     public void login(User user) {
         driver.findElement(firstNameInput).sendKeys(user.getFirst_name());
@@ -38,5 +33,4 @@ public class CheckoutPage extends BasePage {
     public String getErrorMessage() {
         return driver.findElement(errorData).getText();
     }
-    //endregion
 }

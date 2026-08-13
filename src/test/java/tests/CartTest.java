@@ -16,12 +16,9 @@ import static user.UserFactory.withAdminPermission;
 @Feature("Корзина товаров")
 @Owner("Недотестировщиков Недотестировщик Недотестировщикович omgthisguyisamazing@gmail.com")
 public class CartTest extends BaseTest {
-    //region Тестовые данные
     List<String> goodsList = List.of("Sauce Labs Bolt T-Shirt", "Sauce Labs Bike Light", "Sauce Labs Fleece Jacket");
     String targetGood = goodsList.get(0);
-    //endregion
 
-    //region Тесты
     @Test(priority = 1, description = "Проверка добавления товара в корзину")
     public void checkGoodsAdded() {
         System.out.println("CartTest.checkGoodsAdded running in thread: " + Thread.currentThread().getId());
@@ -37,5 +34,4 @@ public class CartTest extends BaseTest {
         assertTrue(cartPage.getProductsNames().contains(targetGood));
         assertEquals(cartPage.getProductsNames(), goodsList);
     }
-    //endregion
 }

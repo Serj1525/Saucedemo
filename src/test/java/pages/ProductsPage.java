@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProductsPage extends BasePage {
-    //region Локаторы
     private static final String ADD_TO_CARD = "//*[text()='%s']/ancestor::div[@class='inventory_item']//button";
     private final By counter = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-badge"));
     private final By cartLink = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-link"));
@@ -19,15 +18,11 @@ public class ProductsPage extends BasePage {
     private final By productNameLocator = By.cssSelector(".inventory_item_name");
     private final By productImageLocator = By.cssSelector(".inventory_item_img img");
     private static final String ITEM_BY_INDEX_XPATH = "(//*[@data-test='inventory-item-name'])[%d]";
-    //endregion
 
-    //region Конструкторы
     public ProductsPage(WebDriver driver) {
         super(driver);
     }
-    //endregion
 
-    //region Методы
     @Override
     protected By getProductNameLocator() {
         return productNameLocator;
@@ -84,5 +79,4 @@ public class ProductsPage extends BasePage {
         }
         return imagesSrcs;
     }
-    //endregion
 }

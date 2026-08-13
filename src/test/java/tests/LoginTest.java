@@ -16,7 +16,6 @@ import static user.UserFactory.*;
 @Feature("Авторизация")
 @Owner("Недотестировщиков Недотестировщик Недотестировщикович omgthisguyisamazing@gmail.com")
 public class LoginTest extends BaseTest {
-    //region Тесты
     @Story("Удачная авторизация")
     @Test(description = "Проверка верной авторизации")
     @Severity(SeverityLevel.BLOCKER)
@@ -86,9 +85,7 @@ public class LoginTest extends BaseTest {
         assertTrue(durationSeconds <= 3,
                 "Ожидалась задержка не менее 3 сек, но тест прошел за " + durationSeconds + " сек.");
     }
-    //endregion
 
-    //region Блоки тестовых данных
     @DataProvider()
     public Object[][] loginData() {
         return new Object[][]{
@@ -110,5 +107,4 @@ public class LoginTest extends BaseTest {
                 {UserFactory.withVisualUser(), ""}
         };
     }
-    //endregion
 }
