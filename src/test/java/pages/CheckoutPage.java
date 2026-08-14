@@ -16,7 +16,6 @@ public class CheckoutPage extends BasePage {
         super(driver);
     }
 
-
     @Step("Авторизация пользователя логин - {user.login}, пароль - {user.password}")
     public void login(User user) {
         driver.findElement(firstNameInput).sendKeys(user.getFirst_name());

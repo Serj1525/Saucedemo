@@ -26,7 +26,6 @@ public class BaseTest {
     CompletePage completePage;
 
     @Parameters({"browser"})
-
     @BeforeMethod
     public void setup(@Optional("chrome") String browser, ITestContext context) {
         if (browser.equalsIgnoreCase("chrome")) {
@@ -40,7 +39,6 @@ public class BaseTest {
             WebDriverManager.edgedriver().setup();
             driver = new EdgeDriver();
         }
-
         context.setAttribute("driver", driver);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         loginPage = new LoginPage(driver);
@@ -57,5 +55,4 @@ public class BaseTest {
     public void close() {
         driver.quit();
     }
-
 }

@@ -13,25 +13,36 @@ public class ProductsPage extends BasePage {
     private static final String ADD_TO_CARD = "//*[text()='%s']/ancestor::div[@class='inventory_item']//button";
     private final By counter = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-badge"));
     private final By cartLink = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-link"));
-    private final By addToCartBtn = By.cssSelector("[data-test*='add-to-cart']");
-
+    private final By productCardLocator = By.cssSelector(".inventory_item");
+    private final By buttonLocator = By.cssSelector("button");
+    private final By productNameLocator = By.cssSelector(".inventory_item_name");
+    private final By productImageLocator = By.cssSelector(".inventory_item_img img");
+    private static final String ITEM_BY_INDEX_XPATH = "(//*[@data-test='inventory-item-name'])[%d]";
 
     public ProductsPage(WebDriver driver) {
         super(driver);
     }
 
+    @Override
+    protected By getProductNameLocator() {
+        return productNameLocator;
+    }
+
+    @Step("Получение заголовка страницы")
     public String getNamePage() {
         return driver.findElement(pageName).getText();
     }
+
     @Step("Добавление товара: {goodsName}")
     public void addToCart(final String goodsName) {
         By goods = By.xpath(ADD_TO_CARD.formatted(goodsName));
         driver.findElement(goods).click();
     }
+
     @Step("Добавление товара по индексу: {goodsIndex}")
     public void addToCart(int goodsIndex) {
-        driver.findElements(By.cssSelector(".inventory_item")).get(goodsIndex)
-                .findElement(By.cssSelector("button")).click();
+        driver.findElements(productCardLocator).get(goodsIndex)
+                .findElement(buttonLocator).click();
     }
 
     @Step("Проверка номера добавленного товара")
@@ -48,22 +59,17 @@ public class ProductsPage extends BasePage {
     public void switchToCart() {
         driver.findElement(cartLink).click();
     }
+
+    @Step("Переход в карточку товара, по индексу: {index}")
     public void switchToItem(int index) {
         int xpathIndex = index + 1;
-        driver.findElement(By.xpath("(//*[@data-test='inventory-item-name'])[" + xpathIndex + "]")).click();
+        By itemLocator = By.xpath(ITEM_BY_INDEX_XPATH.formatted(xpathIndex));
+        wait.until(ExpectedConditions.elementToBeClickable(itemLocator)).click();
     }
-    public ArrayList<String> getProductsNames() {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".inventory_item_name")));
-        List<WebElement> allProductsNames = driver.findElements(By.cssSelector(".inventory_item_name"));
-        ArrayList<String> names = new ArrayList<>();
 
-        for (WebElement productBlock : allProductsNames) {
-            names.add(productBlock.getText());
-        }
-        return names;
-    }
+    @Step("Получение списка названий изображений товаров")
     public ArrayList<String> getProductsNameImage() {
-        By imgSelector = By.cssSelector(".inventory_item_img img");
+        By imgSelector = productImageLocator;
 
         wait.until(ExpectedConditions.visibilityOfElementLocated(imgSelector));
         List<WebElement> allProductsImages = driver.findElements(imgSelector);
@@ -71,7 +77,6 @@ public class ProductsPage extends BasePage {
         for (WebElement productBlock : allProductsImages) {
             imagesSrcs.add(productBlock.getAttribute("src"));
         }
-
         return imagesSrcs;
     }
 }

@@ -21,9 +21,9 @@ public class LoginTest extends BaseTest {
     @Severity(SeverityLevel.BLOCKER)
     @TmsLink("Saucedemo")
     @Issue("Sauceflat")
-    @Description("Проверка афигенной аффторизации")
+    @Description("Проверка верной авторизации")
     public void correctlogin() {
-        System.out.println("LoginTest.correctLogin running in thread: " +Thread.currentThread().getId());
+        System.out.println("LoginTest.correctLogin running in thread: " + Thread.currentThread().getId());
         loginPage.open();
         loginPage.login(withAdminPermission());
         assertTrue(productsPage.pageIsOpen());
@@ -33,7 +33,7 @@ public class LoginTest extends BaseTest {
     @Test(dataProvider = "loginData", dependsOnMethods = "correctlogin", description = "Негативные сценарии авторизации")
     @TmsLink("Saucedemo")
     @Issue("Sauceflat")
-    @Description("Проверка не совсем афигенной аффторизации")
+    @Description("Негативные сценарии авторизации")
     @Severity(SeverityLevel.BLOCKER)
     public void negativeLogin(User user, String expectedErrorMessage) {
         loginPage.open();
@@ -42,10 +42,11 @@ public class LoginTest extends BaseTest {
         assertEquals(loginPage.getErrorMessage(), expectedErrorMessage);
         assertTrue(loginPage.isErrorDisplayed());
     }
+
     @Test(dataProvider = "specificLoginData", description = "Проверка подозрительных пользователей")
     @TmsLink("Saucedemo")
     @Issue("Sauceflat")
-    @Description("Проверка непонятных сценариев авторизаций")
+    @Description("Проверка подозрительных пользователей")
     @Severity(SeverityLevel.BLOCKER)
     public void specificLoginTests(User user, String expectedErrorMessage) {
         loginPage.open();
@@ -68,6 +69,7 @@ public class LoginTest extends BaseTest {
         }
         softAssert.assertAll();
     }
+
     @Test(description = "Проверка глитч пользователя")
     @TmsLink("Saucedemo")
     @Issue("Sauceflat")
@@ -96,10 +98,11 @@ public class LoginTest extends BaseTest {
                 {UserFactory.withLongPassword(), "Epic sadface: Password is required"}
         };
     }
+
     @DataProvider()
     public Object[][] specificLoginData() {
         return new Object[][]{
-                {UserFactory.withProblemUser(),""},
+                {UserFactory.withProblemUser(), ""},
                 {UserFactory.withErrorUser(), ""},
                 {UserFactory.withVisualUser(), ""}
         };
