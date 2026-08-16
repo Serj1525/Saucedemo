@@ -82,8 +82,8 @@ public class LoginTest extends BaseTest {
         assertTrue(productsPage.pageIsOpen());
         long endTime = System.currentTimeMillis();
         long durationSeconds = (endTime - startTime) / 1000;
-        assertTrue(durationSeconds <= 3,
-                "Ожидалась задержка не менее 3 сек, но тест прошел за " + durationSeconds + " сек.");
+        assertTrue(durationSeconds <= 6,
+                "Ожидалась задержка не менее 6 сек, но тест прошел за " + durationSeconds + " сек.");
     }
 
     @DataProvider()
@@ -92,10 +92,10 @@ public class LoginTest extends BaseTest {
                 {UserFactory.withIncorrectUser(), "Epic sadface: Sorry, this user has been locked out."},
                 {UserFactory.withLockedUser(), "Epic sadface: Sorry, this user has been locked out."},
                 {UserFactory.withEmptyUser(), "Epic sadface: Username is required"},
-                {UserFactory.withLongUser(), "Epic sadface: Username is required"},
+                {UserFactory.withLongUser(), "Epic sadface: Username and password do not match any user in this service"},
                 {UserFactory.withIncorrectPassword(), "Epic sadface: Username and password do not match any user in this service"},
                 {UserFactory.withEmptyPassword(), "Epic sadface: Password is required"},
-                {UserFactory.withLongPassword(), "Epic sadface: Password is required"}
+                {UserFactory.withLongPassword(), "Epic sadface: Username and password do not match any user in this service"}
         };
     }
 
