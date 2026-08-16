@@ -15,11 +15,8 @@ import static user.UserFactory.withAdminPermission;
 @Feature("Страница товаров")
 @Owner("Недотестировщиков Недотестировщик Недотестировщикович omgthisguyisamazing@gmail.com")
 public class ProductsTest extends BaseTest {
-    //region Тестовые данные
     List<String> goodsList = List.of("Sauce Labs Bolt T-Shirt", "Sauce Labs Bike Light", "Sauce Labs Fleece Jacket");
-    //endregion
 
-    //region Тесты
     @Test(priority = 1, description = "Проверка добавления товаров")
     public void checkGoodsAdded() {
         System.out.println("ProductsTest.checkGoodsAdded running in thread: " + Thread.currentThread().getId());
@@ -34,5 +31,4 @@ public class ProductsTest extends BaseTest {
         assertEquals("2", productsPage.checkCounterValue());
         assertTrue(productsPage.checkCounterColor().contains("226, 35, 26"));
     }
-    //endregion
 }

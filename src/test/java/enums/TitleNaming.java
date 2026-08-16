@@ -1,11 +1,9 @@
 package enums;
 
 public enum TitleNaming {
-    //region Ошибки отображения страницы
     PRODUCTS("Products"),
     CART("Your Cart"),
     CHECKOUT("Checkout: Your Information");
-    //endregion
 
     private final String displayName;
 

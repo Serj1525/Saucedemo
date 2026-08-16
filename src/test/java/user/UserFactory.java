@@ -3,7 +3,6 @@ package user;
 import utils.PropertyReader;
 
 public class UserFactory {
-    //region Данные авторизации
     public static User withAdminPermission() {
         return new User(
                 PropertyReader.getProperty("saucedemo.user"),
@@ -75,9 +74,7 @@ public class UserFactory {
                 PropertyReader.getProperty("saucedemo.visual_user"),
                 PropertyReader.getProperty("saucedemo.password"), "", "", "");
     }
-    //endregion
 
-    //region Данные доставки
     public static User withCorrectID() {
         return new User("", "",
                 PropertyReader.getProperty("saucedemo.first_name"),
@@ -105,5 +102,4 @@ public class UserFactory {
                 PropertyReader.getProperty("saucedemo.last_name"),
                 PropertyReader.getProperty("saucedemo.empty_postal_code"));
     }
-    //endregion
 }

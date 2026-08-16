@@ -10,7 +10,6 @@ import java.sql.Statement;
 
 public class DBTest {
 
-    //region Тесты
     @Test
     public void CheckQuery() throws SQLException {
         try (Connection connection = DataBaseConnection.getConnection();
@@ -22,5 +21,4 @@ public class DBTest {
             }
         }
     }
-    //endregion
 }
