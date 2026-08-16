@@ -13,7 +13,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BasePage {
-    
     public static final String BASE_URL = PropertyReader.getProperty("saucedemo.url");
     public static final String DATA_TEST_PATTERN = "[data-test*='%s']";
     public static final String TEXT_LOCATOR_PATTERN = "[text()=='%s']";
@@ -21,9 +20,6 @@ public class BasePage {
     public static final String ID_PATTERN = "[id='%s']";
 
     protected final By pageName = By.cssSelector(DATA_TEST_PATTERN.formatted("title"));
-    //endregion
-
-    
     WebDriver driver;
     WebDriverWait wait;
 
@@ -31,9 +27,7 @@ public class BasePage {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
-    
 
-    
     protected By getProductNameLocator() {
         throw new UnsupportedOperationException("Локатор не определен");
     }
@@ -55,5 +49,4 @@ public class BasePage {
         }
         return names;
     }
-    
 }
